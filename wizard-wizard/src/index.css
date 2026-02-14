@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Comfortaa';
+  font-weight: 300;
+  font-display: swap;
+  src: url('./assets/fonts/Comfortaa-Light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Comfortaa';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/Comfortaa-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Comfortaa';
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/Comfortaa-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Comfortaa';
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/Comfortaa-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Comfortaa';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/Comfortaa-Bold.ttf') format('truetype');
+}
+
+:root {
+  font-family: "Comfortaa", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #0f1f28;
+}
+
+body {
+  @apply bg-winwaiv-teal-light text-winwaiv-gray min-h-screen font-sans;
+}
+
+#root {
+  min-height: 100vh;
+}
