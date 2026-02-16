@@ -1,6 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useWizardStore } from '../../store/wizardStore'
 import { TOTAL_STEPS } from '../../constants/steps'
+import logo from '../../official_logo_transparent.png'
 
 export function WizardLayout() {
   const navigate = useNavigate()
@@ -18,12 +19,12 @@ export function WizardLayout() {
 
   return (
     <div className="min-h-screen bg-[#ECFAFC] px-4 py-10 text-winwaiv-gray">
+      <img
+        src={logo}
+        alt="Winwaiv logo"
+        className="absolute left-4 top-4 h-12 w-auto object-contain"
+      />
       <div className="mx-auto flex max-w-4xl flex-col gap-6">
-        <img
-          src="./official_logo_transparent.png"
-          alt="Winwaiv logo"
-          className="h-10 w-auto"
-        />
         <div className="rounded-3xl bg-white p-10 shadow-lg">
           <div className="mb-8 text-xs font-semibold tracking-widest text-slate-500">
             QUESTION {currentStep} OF {TOTAL_STEPS}

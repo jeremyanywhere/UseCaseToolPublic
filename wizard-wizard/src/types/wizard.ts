@@ -7,7 +7,7 @@ export interface ContactInfo {
 }
 
 export interface TeamProfile {
-  headcount: TeamHeadcount | ''
+  headcount: TeamHeadcount | '' | 'NOT USED'
   role: string
   region: string
 }

@@ -23,6 +23,20 @@ logger = logging.getLogger(__name__)
 # Initialize FastAPI app
 app = FastAPI()
 
+# Configure CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "https://winwaiv.ai",
+        "http://winwaiv.ai"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # Load configuration
 config_path = Path("config.json")
 config = {}
@@ -104,9 +118,9 @@ class ContactInfo(BaseModel):
 
 
 class TeamProfile(BaseModel):
-    headcount: str
-    role: str
-    region: str
+    headcount: str = "NOT USED"
+    role: str = "NOT USED"
+    region: str = "NOT USED"
 
 
 class WizardData(BaseModel):
@@ -121,8 +135,52 @@ class WizardData(BaseModel):
 
 @app.get("/ping")
 async def ping():
-    """Simple ping endpoint to check if the server is running"""
-    return {"message": "hello"}
+    """Enhanced ping endpoint to check server, Google Docs, and LLM connectivity"""
+    
+    # Test Google Doc connection
+    google_doc_status = "OK"
+    try:
+        template_id = config.get('TEMPLATE_ID', '').strip()
+        if not template_id:
+            google_doc_status = "TEMPLATE_ID not configured in config.json"
+        else:
+            # Try to read the template document
+            docs_service = get_google_docs_service()
+            docs_service.documents().get(documentId=template_id).execute()
+            google_doc_status = "OK"
+    except Exception as e:
+        google_doc_status = str(e)
+    
+    # Test LLM connection
+    llm_status = "OK"
+    try:
+        api_key = os.getenv('OPENAI_API_KEY')
+        if not api_key:
+            llm_status = "OPENAI_API_KEY environment variable not set"
+        else:
+            # Create a simple agent to test connectivity
+            agent = Agent(
+                model=OpenAIChatModel('gpt-4o'),
+                output_type=str,
+                system_prompt="You are a helpful assistant. Respond exactly as requested."
+            )
+            
+            # Ask the LLM to respond with "OK"
+            result = await agent.run("Respond with the word OK")
+            
+            # Verify we got a response (even if not exactly "OK", connection works)
+            if result.output:
+                llm_status = "OK"
+            else:
+                llm_status = "No response from LLM"
+    except Exception as e:
+        llm_status = str(e)
+    
+    return {
+        "message": "Server is running",
+        "GoogleDoc Connection": google_doc_status,
+        "LLM Connection": llm_status
+    }
 
 
 def sanitize_filename(name: str) -> str:
@@ -362,6 +420,18 @@ def format_wizard_data(data: WizardData) -> str:
     """
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     
+    # Only include team profile if it's not the default "NOT USED" values
+    team_section = ""
+    if (data.teamProfile.headcount != "NOT USED" or
+        data.teamProfile.role != "NOT USED" or
+        data.teamProfile.region != "NOT USED"):
+        team_section = f"""
+TEAM PROFILE:
+  Headcount: {data.teamProfile.headcount}
+  Role:      {data.teamProfile.role}
+  Region:    {data.teamProfile.region}
+"""
+    
     formatted = f"""------------------------------
 Company Name: {data.contact.company}
 Date: {timestamp}
@@ -371,12 +441,7 @@ CONTACT INFORMATION:
   Name:    {data.contact.name}
   Email:   {data.contact.email}
   Company: {data.contact.company}
-
-TEAM PROFILE:
-  Headcount: {data.teamProfile.headcount}
-  Role:      {data.teamProfile.role}
-  Region:    {data.teamProfile.region}
-
+{team_section}
 BOTTLENECKS:
 {data.bottlenecks}
 
@@ -404,10 +469,11 @@ async def log_form(data: WizardData):
     Appends the wizard data in a readable format to the log document
     """
     logger.info("=" * 80)
-    logger.info("Logging Wizard Form Data:")
+    logger.info("📝 /log_form ENDPOINT CALLED")
     logger.info("=" * 80)
     logger.info(f"Contact: {data.contact.name} ({data.contact.email})")
     logger.info(f"Company: {data.contact.company}")
+    logger.info(f"Request body received: {data.model_dump_json()[:200]}...")
     
     # Get log document ID from config
     log_id = config.get('LOG_ID', '').strip()
@@ -446,10 +512,13 @@ async def get_use_cases(data: WizardData):
     Uses PydanticAI to analyze the data and generate three relevant use cases
     """
     logger.info("=" * 80)
-    logger.info("Generating Use Cases with AI:")
+    logger.info("🤖 /get_use_cases ENDPOINT CALLED")
     logger.info("=" * 80)
     logger.info(f"Contact: {data.contact.name} ({data.contact.email})")
     logger.info(f"Company: {data.contact.company}")
+    logger.info(f"AI Maturity: {data.aiMaturity}")
+    logger.info(f"Priorities: {data.priorities}")
+    logger.info(f"Impact Areas: {data.impactAreas}")
     
     # Check API key from environment (PydanticAI reads it automatically)
     api_key = os.getenv('OPENAI_API_KEY')
@@ -464,26 +533,39 @@ async def get_use_cases(data: WizardData):
         model=OpenAIChatModel('gpt-4o'),
         output_type=UseCaseData,
         system_prompt="""You are an AI consultant helping companies identify valuable AI use cases.
-Based on the company information provided, generate three compelling, specific, and actionable AI use cases.
+Based on the company information provided, generate three compelling, specific, and actionable AI use cases. These should be based on GenAI workflows, which could be implemented with either simple agentic tools,  human in a loop, 
+basic LLMS use. They should be real and known about in industry. The maturity level of the company should be taken into account when generating use cases. The maturity level maps to the following descriptions:
+
+	Exploring · Initial awareness but limited implementation
+	Emergent · Experimenting and identifying use cases
+	Established · Strategic implementation across key functions
+	Embedded · Embedded throughout the org with measurable ROI
+	Evolved · Drives innovation at scale across the business
 
 For each use case, provide:
 - A clear, descriptive name
 - The specific problem it addresses
-- How AI helps solve this problem
+- How Generative AI helps solve this problem
 - The potential business impact (be specific with metrics where possible)
 - A practical tip for implementation
 
 Make the use cases realistic, tailored to the company's context, priorities, and current bottlenecks.
-Focus on quick wins and high-impact opportunities that align with their AI maturity level."""
+Focus on quick wins and high-impact opportunities that align with their AI maturity level, in other words, don't recommend an overly technical and complicated agentic use case if the company is at an early maturity level."""
     )
     
-    # Prepare the context for the LLM
-    context = f"""Company: {data.contact.company}
-Team Size: {data.teamProfile.headcount}
+    # Prepare the context for the LLM, excluding team profile if not used
+    team_context = ""
+    if (data.teamProfile.headcount != "NOT USED" or
+        data.teamProfile.role != "NOT USED" or
+        data.teamProfile.region != "NOT USED"):
+        team_context = f"""Team Size: {data.teamProfile.headcount}
 Role/Department: {data.teamProfile.role}
 Region: {data.teamProfile.region}
 
-Current Bottlenecks:
+"""
+    
+    context = f"""Company: {data.contact.company}
+{team_context}Current Bottlenecks:
 {data.bottlenecks}
 
 Top Priorities:
@@ -511,7 +593,9 @@ Based on this information, generate three specific AI use cases that would be mo
         return result.output
         
     except Exception as e:
+        import traceback
         logger.error(f"Error generating use cases: {str(e)}")
+        logger.error(f"Full traceback:\n{traceback.format_exc()}")
         raise HTTPException(
             status_code=500,
             detail=f"Failed to generate use cases: {str(e)}"
@@ -525,9 +609,12 @@ async def generate_report(data: UseCaseData):
     Returns the generated report as a PDF file
     """
     logger.info("=" * 80)
-    logger.info("Generating Use Case Report:")
+    logger.info("📄 /generate_report ENDPOINT CALLED")
     logger.info("=" * 80)
     logger.info(f"Customer: {data.customer}")
+    logger.info(f"Use Case 1: {data.uc1_name}")
+    logger.info(f"Use Case 2: {data.uc2_name}")
+    logger.info(f"Use Case 3: {data.uc3_name}")
     
     # Get template ID from config
     template_id = config.get('TEMPLATE_ID', '').strip()

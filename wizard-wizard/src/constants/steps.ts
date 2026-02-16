@@ -1,1 +1,1 @@
-export const TOTAL_STEPS = 7
+export const TOTAL_STEPS = 6

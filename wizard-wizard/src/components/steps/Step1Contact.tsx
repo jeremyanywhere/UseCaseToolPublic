@@ -49,7 +49,7 @@ export function Step1Contact() {
             </label>
             <input
               {...register(field as 'name' | 'email' | 'company')}
-              className="w-full rounded-lg border border-slate-200 px-4 py-2.5 text-base shadow-input focus:border-winwaiv-teal focus:outline-none"
+              className="w-full rounded-lg border border-slate-200 px-4 py-2 text-base shadow-input focus:border-winwaiv-teal focus:outline-none"
             />
             {errors[field as 'name' | 'email' | 'company'] && (
               <p className="text-sm text-red-500">{errors[field as 'name' | 'email' | 'company']?.message as string}</p>

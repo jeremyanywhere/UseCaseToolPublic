@@ -1,0 +1,1 @@
+scp -r /Users/jeremy/Projects/AI/winwaiv/UseCaseToolPublic/{main.py,requirements.txt,config.json,token.json,generate_token.py} root@69.48.201.144:/opt/usecasefinder/

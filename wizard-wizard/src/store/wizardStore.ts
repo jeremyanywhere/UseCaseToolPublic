@@ -4,7 +4,7 @@ import type { SubmissionResult, WizardData } from '../types/wizard'
 
 const defaultData: WizardData = {
   contact: { name: '', email: '', company: '' },
-  teamProfile: { headcount: '', role: '', region: '' },
+  teamProfile: { headcount: 'NOT USED', role: 'NOT USED', region: 'NOT USED' },
   bottlenecks: '',
   priorities: [],
   aiMaturity: '',

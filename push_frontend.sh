@@ -1,0 +1,1 @@
+rsync -avz --delete /Users/jeremy/Projects/AI/winwaiv/UseCaseToolPublic/wizard-wizard/dist/ root@69.48.201.144:/var/www/winwaiv.ai/usecasefinder/

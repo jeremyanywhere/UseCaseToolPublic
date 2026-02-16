@@ -41,7 +41,7 @@ export function Step3Bottlenecks() {
       <textarea
         {...register('bottlenecks')}
         rows={6}
-        className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-base shadow-input focus:border-winwaiv-teal focus:outline-none"
+        className="w-full rounded-xl border border-slate-200 px-4 py-2 text-base shadow-input focus:border-winwaiv-teal focus:outline-none"
         placeholder="e.g., Our sales team spends hours each week writing follow-up emails after prospect calls..."
       />
       {errors.bottlenecks && (

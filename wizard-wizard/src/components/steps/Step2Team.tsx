@@ -79,7 +79,7 @@ export function Step2Team() {
           <label className="text-xs font-semibold uppercase text-slate-500">Your role</label>
           <input
             {...register('role')}
-            className="mt-2 w-full rounded-lg border border-slate-200 px-4 py-2.5"
+            className="mt-2 w-full rounded-lg border border-slate-200 px-4 py-2"
           />
           {errors.role && <p className="text-sm text-red-500">{errors.role.message}</p>}
         </div>
@@ -87,7 +87,7 @@ export function Step2Team() {
           <label className="text-xs font-semibold uppercase text-slate-500">Region</label>
           <input
             {...register('region')}
-            className="mt-2 w-full rounded-lg border border-slate-200 px-4 py-2.5"
+            className="mt-2 w-full rounded-lg border border-slate-200 px-4 py-2"
           />
           {errors.region && <p className="text-sm text-red-500">{errors.region.message}</p>}
         </div>
