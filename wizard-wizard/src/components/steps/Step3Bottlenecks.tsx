@@ -47,7 +47,7 @@ export function Step3Bottlenecks() {
       {errors.bottlenecks && (
         <p className="mt-2 text-sm text-red-500">{errors.bottlenecks.message}</p>
       )}
-      <WizardButtons onBack={() => handleNav(-1)} canContinue={isValid} />
+      <WizardButtons onBack={() => handleNav(-1)} canContinue={isValid} disableBack />
     </form>
   )
 }
