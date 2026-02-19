@@ -12,7 +12,7 @@ export function WizardButtons({ onBack, isFinal, canContinue, loading, disableBa
       <button
         type="button"
         disabled={disableBack}
-        className="rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-600 disabled:opacity-40"
+        className="rounded-full border border-slate-200 px-6 py-3 text-xs font-semibold text-slate-600 disabled:opacity-40"
         onClick={onBack}
       >
         ← Back
@@ -20,7 +20,7 @@ export function WizardButtons({ onBack, isFinal, canContinue, loading, disableBa
       <button
         type="submit"
         disabled={!canContinue || loading}
-        className="rounded-full bg-winwaiv-teal px-6 py-3 text-sm font-semibold text-white disabled:opacity-50"
+        className="rounded-full bg-winwaiv-teal px-6 py-3 text-xs font-semibold text-white disabled:opacity-50"
       >
         {loading ? 'Submitting…' : isFinal ? 'Generate My Report →' : 'Continue →'}
       </button>

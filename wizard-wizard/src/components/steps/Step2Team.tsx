@@ -56,7 +56,7 @@ export function Step2Team() {
             {HEADCOUNT_OPTIONS.map((option) => (
               <label
                 key={option}
-                className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold transition ${
+                className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-xs font-semibold transition ${
                   selectedHeadcount === option
                     ? 'border-winwaiv-teal bg-winwaiv-teal/10 text-winwaiv-teal'
                     : 'border-slate-200 text-slate-600 hover:border-winwaiv-teal'

@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        'winwaiv-teal': '#0f8fb8',
+        'winwaiv-teal': '#43A0B3',
         'winwaiv-teal-light': '#dff1f7',
         'winwaiv-gray': '#1b2a2f',
       },

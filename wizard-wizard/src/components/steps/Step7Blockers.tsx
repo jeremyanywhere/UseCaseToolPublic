@@ -106,7 +106,7 @@ export function Step7Blockers() {
       <textarea
         {...register('blockers')}
         rows={5}
-        className="w-full rounded-xl border border-slate-200 px-4 py-2 text-base shadow-input focus:border-winwaiv-teal focus:outline-none"
+        className="w-full rounded-xl border border-slate-200 px-4 py-2 text-sm shadow-input focus:border-winwaiv-teal focus:outline-none"
         placeholder="e.g., We don't have internal expertise, competing priorities, limited budget, etc."
         disabled={isGenerating}
       />

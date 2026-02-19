@@ -110,7 +110,7 @@ export function Confirmation() {
         <button
           type="button"
           onClick={handleStartOver}
-          className="rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-full border border-slate-200 px-6 py-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
           disabled={isGenerating}
         >
           Start Over
@@ -118,7 +118,7 @@ export function Confirmation() {
         <button
           type="button"
           onClick={handleGenerateReport}
-          className="rounded-full bg-winwaiv-teal px-6 py-3 text-sm font-semibold text-white hover:bg-winwaiv-teal/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+          className="rounded-full bg-winwaiv-teal px-6 py-3 text-xs font-semibold text-white hover:bg-winwaiv-teal/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
           disabled={isGenerating}
         >
           {isGenerating ? (
